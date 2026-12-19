@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light" />
+    <title>Sostieni Naon Timeline</title>
+    <meta name="description" content="NaonTimeline, la grande storia di Pordenone: una linea del tempo digitale e interattiva. Scopri il progetto e aiutaci a realizzarlo." />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&family=Roboto:wght@400;500&display=swap" />
+    <link rel="stylesheet" href="base.css" />
+    <style>
+      /* The page is itself a timeline: a path down the left side, with a
+         stop for each section. The grey-blue is the path's colour in the
+         presentation's illustrations. */
+      :root { --color-path: #a7bdc9; }
+
+      .eyebrow {
+        font-size: 13px;
+        font-weight: 500;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--color-accent);
+        margin-bottom: 8px;
+      }
+
+      .hero { text-align: center; padding: 48px 16px 40px; max-width: 760px; margin: 0 auto; }
+      .hero h1 { font-size: clamp(30px, 7vw, 44px); }
+      .hero .skyline { margin: 0 auto 32px; width: 100%; max-width: 560px; }
+      .hero p { font-size: 19px; color: var(--color-muted); }
+      .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+      .hero .actions { justify-content: center; }
+
+      .path { max-width: 760px; margin: 0 auto; padding: 24px 16px; }
+      .stop { position: relative; padding: 0 0 56px 44px; }
+      .stop::before {
+        content: "";
+        position: absolute;
+        left: 11px; top: 12px; bottom: -12px;
+        width: 6px;
+        border-radius: 3px;
+        background: var(--color-path);
+      }
+      .stop:last-child::before { display: none; }
+      .stop::after {
+        content: "";
+        position: absolute;
+        left: 0; top: 0;
+        width: 28px; height: 28px;
+        border-radius: 50%;
+        background: #fff;
+        border: 6px solid var(--color-path);
+      }
+      .stop.highlight::after { border-color: var(--color-accent); background: var(--color-accent-bg); }
+      .when {
+        display: inline-block;
+        font-size: 13px;
+        font-weight: 500;
+        color: #fff;
+        background: var(--color-ink);
+        border-radius: 6px;
+        padding: 1px 8px;
+        margin-bottom: 8px;
+      }
+      .stop h2 { font-size: 24px; }
+      .stop > p { color: var(--color-muted); }
+
+      .cards { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin-top: 16px; }
+      .cards.four { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+      .card {
+        background: var(--color-card);
+        border: 1px solid var(--color-border);
+        border-radius: 14px;
+        padding: 18px;
+      }
+      .card h3 { font-size: 16px; margin-bottom: 4px; }
+      .card p { margin: 0; color: var(--color-muted); font-size: 15px; }
+
+      ul.uses { padding-left: 1.2em; color: var(--color-muted); }
+      ul.uses li { margin-bottom: 4px; }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <a href="#top"><img class="logo" src="logo.svg" alt="Naon Timeline" /></a>
+      <nav>
+        <a href="#progetto">Il progetto</a>
+        <a href="#sostieni">Sostienici</a>
+        <a href="#contatti">Contatti</a>
+      </nav>
+    </header>
+
+    <section class="hero" id="top">
+      <img class="skyline" src="skyline.png" alt="Il campanile di San Marco, il Municipio, la Casa del Mutilato e la Santissima di Pordenone" />
+      <p class="eyebrow">La grande storia di Pordenone</p>
+      <h1>Diamo una linea del tempo alla nostra città</h1>
+      <p>Un archivio digitale, aperto e interattivo che racconta Pordenone e il suo territorio dalle origini a oggi. Il percorso è appena cominciato: aiutaci a costruirlo.</p>
+      <div class="actions">
+        <!-- TODO: link alla pagina di donazione (per ora quella di L'oppure) -->
+        <a class="btn btn-primary" href="https://loppure.it/sostienici">Sostieni il progetto</a>
+        <!-- <a class="btn btn-secondary" href="https://timeline.loppure.it/">Esplora la timeline</a> -->
+      </div>
+    </section>
+
+    <main class="path">
+      <div class="stop" id="progetto">
+        <span class="when">L'idea</span>
+        <h2>Che cos'è NaonTimeline</h2>
+        <p>Una linea del tempo digitale che ripercorre la storia di Pordenone e della sua provincia, dalla preistoria all'età contemporanea, e la collega al presente: edifici, strade, quartieri, fabbriche e tradizioni che diamo per scontati sono il risultato di secoli di trasformazioni.</p>
+        <div class="cards four">
+          <div class="card">
+            <h3>Una timeline interattiva</h3>
+            <p>Quattro grandi età e dieci linee secondarie per i comuni del territorio, ogni evento collocato sulla mappa.</p>
+          </div>
+          <div class="card">
+            <h3>Contenuti verificati</h3>
+            <p>Articoli divulgativi con bibliografia, revisionati da una redazione e da un comitato tecnico-scientifico.</p>
+          </div>
+          <div class="card">
+            <h3>Video e podcast</h3>
+            <p>Itinerari, siti storici, tradizioni e interviste a esperti e testimoni, prodotti con standard professionali.</p>
+          </div>
+          <div class="card">
+            <h3>Per tutti</h3>
+            <p>Pensata per studenti, docenti, turisti e cittadini: rigorosa nei contenuti, chiara nel linguaggio.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="stop highlight" id="sostieni">
+        <span class="when">Adesso</span>
+        <h2>Perché chiediamo il tuo aiuto</h2>
+        <p>NaonTimeline è un progetto indipendente, promosso dall'associazione L'oppure. Il budget di avvio è di <strong>40.000 €</strong>, ma non serve tutto e subito: il progetto si realizza per blocchi, che si attivano man mano che arrivano i fondi.</p>
+        <ul class="uses">
+          <li>sviluppo della piattaforma: timeline, mappa, navigazione;</li>
+          <li>ricerca e digitalizzazione delle fonti d'archivio;</li>
+          <li>produzione di testi, video, podcast e illustrazioni;</li>
+          <li>coordinamento scientifico e redazionale;</li>
+          <li>comunicazione e promozione.</li>
+        </ul>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://loppure.it/sostienici">Fai una donazione</a>
+        </div>
+      </div>
+
+      <div class="stop">
+        <span class="when">Insieme</span>
+        <h2>Ognuno può fare la sua parte</h2>
+        <div class="cards four">
+          <div class="card">
+            <h3>Cittadini e associazioni</h3>
+            <p>Con una donazione, oppure proponendo fotografie, documenti, ricordi e testimonianze.</p>
+          </div>
+          <div class="card">
+            <h3>Scuole e università</h3>
+            <p>Partecipazione didattica e co-creazione di contenuti, anche con percorsi di alternanza scuola-lavoro.</p>
+          </div>
+          <div class="card">
+            <h3>Archivi, musei e biblioteche</h3>
+            <p>Mettendo a disposizione fonti primarie e collaborando sul piano scientifico.</p>
+          </div>
+          <div class="card">
+            <h3>Enti e imprese</h3>
+            <p>Con il patrocinio, la promozione o il finanziamento del progetto, anche come responsabilità sociale d'impresa.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="stop">
+        <span class="when">Gennaio 2027</span>
+        <h2>Pordenone Capitale della cultura</h2>
+        <p>La timeline apre al pubblico in occasione di Pordenone Capitale italiana della cultura 2027.</p>
+      </div>
+
+      <div class="stop" id="contatti">
+        <span class="when">E poi</span>
+        <h2>Una storia che continua</h2>
+        <p>Il 2027 non è un traguardo ma una tappa: la timeline resterà aperta a nuovi contributi e in costante aggiornamento.</p>
+        <p>NaonTimeline è un progetto di <a href="https://loppure.it">L'oppure APS</a>, a cura dello storico Alessio Conte. Per informazioni: <a href="mailto:info@loppure.it">info@loppure.it</a></p>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <p>NaonTimeline · un progetto di <a href="https://loppure.it">L'oppure APS</a></p>
+      <p><span class="nowrap">L'oppure APS</span> · <span class="nowrap">RUNTS repertorio n. 93293</span> · <span class="nowrap">C.F. 91091430933</span></p>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,96 @@
+/* Tokens copied from packages/ui/src/theme.css so the page reads as part of
+   the same site as the timeline.  This page is plain static HTML with no
+   build step, so it can't @import the Tailwind theme: keep the two in sync
+   by hand if the palette is retuned. */
+:root {
+  --color-ink: oklch(20% 0.01 255);
+  --color-muted: oklch(46% 0.012 255);
+  --color-subtle: oklch(70% 0.008 255);
+  --color-border: oklch(90% 0.006 250);
+  --color-accent: oklch(50% 0.11 245);
+  --color-accent-bg: oklch(95% 0.02 245);
+  --color-page: #fff;
+  --color-panel: oklch(98.5% 0.003 250);
+  --color-card: #fff;
+  --shadow-float: 0 8px 24px rgba(0, 0, 0, 0.1);
+
+  --font-sans: "Roboto", system-ui, Helvetica, Arial, sans-serif;
+  --font-title: "Poppins", var(--font-sans);
+
+  color-scheme: light;
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  color: var(--color-ink);
+  background: var(--color-page);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+* { box-sizing: border-box; }
+
+body { margin: 0; }
+
+img { max-width: 100%; height: auto; display: block; }
+
+h1, h2, h3 {
+  font-family: var(--font-title);
+  font-weight: 600;
+  line-height: 1.2;
+  margin: 0 0 0.5em;
+}
+
+p { margin: 0 0 1em; }
+
+a {
+  font-weight: 500;
+  color: var(--color-accent);
+  text-decoration: none;
+}
+a:hover { text-decoration: underline; text-underline-offset: 2px; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  min-height: 48px;
+  padding: 0 1.5em;
+  border-radius: 999px;
+  font-weight: 500;
+  font-size: 16px;
+  border: 1.5px solid var(--color-accent);
+}
+.btn:hover { text-decoration: none; opacity: 0.88; }
+.btn-primary { background: var(--color-accent); color: #fff; }
+.btn-secondary { background: transparent; color: var(--color-accent); }
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: 72px;
+  padding: 0 28px;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-page);
+}
+.site-header .logo { height: 36px; width: auto; }
+.site-header nav { display: flex; gap: 28px; }
+.site-header nav a { font-size: 15px; color: var(--color-muted); }
+.site-header nav a:hover { color: var(--color-accent); }
+@media (max-width: 719px) {
+  .site-header { padding: 0 16px; }
+  .site-header nav { display: none; }
+}
+
+.site-footer {
+  border-top: 1px solid var(--color-border);
+  background: var(--color-panel);
+  color: var(--color-muted);
+  font-size: 14px;
+  padding: 32px 16px;
+  text-align: center;
+}
+.site-footer p { margin: 0.25em 0; }
+.site-footer .nowrap { white-space: nowrap; }
